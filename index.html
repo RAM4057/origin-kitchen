@@ -29,7 +29,8 @@
     h3 { font-size: clamp(1.85rem, 3vw, 2.65rem); }
     a { color: inherit; text-underline-offset: .25em; }
     :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-    img { display: block; width: 100%; }
+    picture, img { display: block; }
+    img { width: 100%; }
     .wrap { width: min(100% - 88px, 1180px); margin-inline: auto; }
     .skip { position: fixed; z-index: 3; top: 10px; left: 10px; padding: 8px 14px; background: var(--cream); transform: translateY(-150%); }
     .skip:focus { transform: none; }
@@ -142,7 +143,13 @@
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <img class="hero-photo" src="images/dinner-table.jpg" alt="Roasted chicken and vegetables served on an olive linen table" fetchpriority="high" width="1858" height="846">
+      <picture>
+        <source media="(max-width: 760px)" type="image/webp"
+          srcset="images/dinner-table-mobile-480.webp 480w, images/dinner-table-mobile-960.webp 960w" sizes="100vw">
+        <source type="image/webp"
+          srcset="images/dinner-table-960.webp 960w, images/dinner-table-1440.webp 1440w, images/dinner-table-1858.webp 1858w" sizes="100vw">
+        <img class="hero-photo" src="images/dinner-table.jpg" alt="Roasted chicken and vegetables served on an olive linen table" fetchpriority="high" width="1858" height="846">
+      </picture>
       <div class="wrap hero-inner">
         <div class="hero-card">
           <p class="eyebrow">Local meal kits</p>
@@ -178,11 +185,21 @@
         </ol>
         <div class="kit-gallery">
           <figure>
-            <img src="images/closed-box.jpg" alt="Closed olive-green Origin Kitchen carton with cream lettering" width="1200" height="800" loading="lazy">
+            <picture>
+              <source type="image/webp"
+                srcset="images/closed-box-640.webp 640w, images/closed-box-1200.webp 1200w"
+                sizes="(max-width: 540px) calc(100vw - 36px), (max-width: 760px) 46vw, (max-width: 1268px) 45vw, 573px">
+              <img src="images/closed-box.jpg" alt="Closed olive-green Origin Kitchen carton with cream lettering" width="1200" height="800" loading="lazy" decoding="async">
+            </picture>
             <figcaption><strong>The weekly delivery box</strong></figcaption>
           </figure>
           <figure>
-            <img src="images/chilled-meal-kit.jpg" alt="Open meal kit with a silver liner, blue gel packs, a sealed chicken tray, and vegetables laid out beside the box" width="1200" height="800" loading="lazy">
+            <picture>
+              <source type="image/webp"
+                srcset="images/chilled-meal-kit-640.webp 640w, images/chilled-meal-kit-1200.webp 1200w"
+                sizes="(max-width: 540px) calc(100vw - 36px), (max-width: 760px) 46vw, (max-width: 1268px) 45vw, 573px">
+              <img src="images/chilled-meal-kit.jpg" alt="Open meal kit with a silver liner, blue gel packs, a sealed chicken tray, and vegetables laid out beside the box" width="1200" height="800" loading="lazy" decoding="async">
+            </picture>
             <figcaption>
               <strong>Inside the chilled kit</strong>
               <p>An insulated liner, reusable gel packs, and a separate sealed tray for the chicken.</p>
@@ -194,7 +211,12 @@
 
     <section class="section sourcing" id="sourcing" aria-labelledby="sourcing-title">
       <div class="wrap sourcing-inner">
-        <img class="sourcing-photo" src="images/local-produce.jpg" alt="Fresh tomatoes, carrots, zucchini and herbs in a wooden produce crate" width="1200" height="800" loading="lazy">
+        <picture>
+          <source type="image/webp"
+            srcset="images/local-produce-640.webp 640w, images/local-produce-1200.webp 1200w"
+            sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1268px) 49vw, 592px">
+          <img class="sourcing-photo" src="images/local-produce.jpg" alt="Fresh tomatoes, carrots, zucchini and herbs in a wooden produce crate" width="1200" height="800" loading="lazy" decoding="async">
+        </picture>
         <div class="sourcing-copy">
           <h2 id="sourcing-title">Know where it came from.</h2>
           <p>Our produce comes from Liberty Fruit in Kansas City. Scan the QR code in your box to see the source of every ingredient.</p>

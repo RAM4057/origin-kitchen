@@ -153,17 +153,12 @@ h1 em { display: block; color: var(--warm); }
 .sourcing-copy h2 { max-width: 12ch; }
 .sourcing-copy p:not(.kicker) { margin-top: 18px; max-width: 42ch; }
 .film { padding: 0 0 clamp(48px, 6vw, 96px); }
-.film-frame { position: relative; aspect-ratio: 16 / 9; background: var(--deep); overflow: hidden; }
-.film-launch { display: grid; place-items: center; position: absolute; inset: 0; color: white; background: var(--deep); }
-.film-launch:focus-visible { outline-offset: -5px; z-index: 1; }
-.film-launch > img, .film-frame video { width: 100%; height: 100%; object-fit: cover; }
-.film-launch > img { position: absolute; inset: 0; filter: brightness(.53); }
-.film-play { position: relative; display: grid; place-items: center; width: clamp(50px, 6.5vw, 89px); aspect-ratio: 1; background: #1b292c40; border: 1px solid white; border-radius: 50%; }
-.film-play .play-triangle { border-block-width: 9px; border-left-width: 14px; transform: translateX(2px); }
-.film-launch:hover .film-play { color: var(--ink); background: white; }
-.film-caption { position: absolute; bottom: clamp(18px, 3.5vw, 54px); left: clamp(18px, 4vw, 62px); }
-.film-caption strong { display: block; margin-top: 5px; font: 400 clamp(2.15rem, 4.5vw, 4.6rem)/1 var(--serif); letter-spacing: -.02em; }
-.film-frame video { object-fit: contain; }
+.film-frame { position: relative; background: var(--deep); }
+.film-launch { display: block; color: white; background: var(--deep); text-decoration: none; }
+.film-launch:focus-visible { outline-offset: 2px; }
+.film-launch > img, .film-frame video { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+.film-play { display: flex; gap: 10px; align-items: center; justify-content: center; padding: 12px; font-weight: 600; font-size: .9rem; }
+.film-launch:hover .film-play { background: var(--ink); text-decoration: underline; }
 .pricing { background: var(--paper); border-top: 1px solid var(--hairline); }
 .pricing-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 24px clamp(40px, 10vw, 130px); }
 .price-details { border-left: 1px solid #bac5c1; padding-left: clamp(36px, 6vw, 85px); }
@@ -218,9 +213,6 @@ h1 em { display: block; color: var(--warm); }
   .sourcing-inner { gap: 23px; }
   .sourcing-copy { grid-row: 1; }
   .sourcing-copy h2 { max-width: 100%; }
-  .film-caption { bottom: 12px; left: 14px; }
-  .film-caption .kicker { font-size: .67rem; }
-  .film-caption strong { font-size: clamp(1.6rem, 6vw, 2.5rem); }
   .price-details { border-left: 0; border-top: 1px solid #bac5c1; padding: 19px 0 0; }
   .footer-main { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }

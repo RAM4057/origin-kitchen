@@ -109,7 +109,15 @@ filmLink.addEventListener("click", (event) => {
   player.tabIndex = 0;
   player.setAttribute("aria-label", "From our kitchen, the Origin Kitchen film");
   player.poster = filmLink.querySelector("img").src;
-  player.src = matchMedia("(max-width: 740px)").matches ? filmLink.dataset.mobileSrc : filmLink.href;
+  const filmPath = matchMedia("(max-width: 740px)").matches ? filmLink.dataset.mobileSrc : filmLink.getAttribute("href");
+  const localFilm = new URL(filmPath, document.baseURI).href;
+  // GitHub Pages supports byte ranges, so the Codex player can seek as soon as playback starts.
+  if (location.hostname === "origin-kitchen.ryan4057.chatgpt.site") {
+    player.crossOrigin = "anonymous";
+    player.src = new URL(filmPath, "https://ram4057.github.io/origin-kitchen/").href;
+  } else {
+    player.src = localFilm;
+  }
 
   const track = document.createElement("track");
   track.kind = "captions";
@@ -129,6 +137,11 @@ filmLink.addEventListener("click", (event) => {
   frame.append(player);
   player.focus({ preventScroll: true });
   player.addEventListener("error", () => {
+    if (player.src !== localFilm) {
+      player.src = localFilm;
+      player.play().catch(() => {});
+      return;
+    }
     player.remove();
     filmLink.hidden = false;
     const message = document.createElement("p");
@@ -141,7 +154,7 @@ filmLink.addEventListener("click", (event) => {
     message.append(direct);
     frame.append(message);
     filmLink.focus({ preventScroll: true });
-  }, { once: true });
+  });
   player.play().catch(() => {
     // Browsers with playback restrictions leave the native Play control available.
   });

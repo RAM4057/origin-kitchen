@@ -3,252 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#22300c">
-  <meta name="description" content="Origin Kitchen delivers local, never-frozen meal kits to busy families in Johnson County, Kansas.">
-  <title>Origin Kitchen | Local meal kits</title>
-  <link rel="preload" as="image" type="image/webp" media="(max-width: 760px)"
-    imagesrcset="images/dinner-table-mobile-480.webp 480w, images/dinner-table-mobile-800.webp 800w, images/dinner-table-mobile-960.webp 960w" imagesizes="100vw" fetchpriority="high">
-  <link rel="preload" as="image" type="image/webp" media="(min-width: 761px)"
-    imagesrcset="images/dinner-table-960.webp 960w, images/dinner-table-1440.webp 1440w, images/dinner-table-1858.webp 1858w" imagesizes="100vw" fetchpriority="high">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --paper: #f4f2ec;
-      --cream: #fffdf6;
-      --olive: #3e5516;
-      --forest: #22300c;
-      --line: #cdd0bd;
-      --muted: #575c4b;
-      --serif: "Instrument Serif", Georgia, serif;
-      --sans: Inter, system-ui, sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-padding-top: 96px; }
-    body { margin: 0; background: var(--paper); color: var(--forest); font: 1rem/1.65 var(--sans); }
-    h1, h2, h3, p, ol, figure, blockquote { margin: 0; }
-    h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: .98; }
-    h2 { font-size: clamp(2.9rem, 5.7vw, 5.35rem); letter-spacing: -.022em; }
-    h3 { font-size: clamp(1.85rem, 3vw, 2.65rem); }
-    a { color: inherit; text-underline-offset: .25em; }
-    :focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-    picture, img { display: block; }
-    img { width: 100%; }
-    .wrap { width: min(100% - 88px, 1180px); margin-inline: auto; }
-    .skip { position: fixed; z-index: 3; top: 10px; left: 10px; padding: 8px 14px; background: var(--cream); transform: translateY(-150%); }
-    .skip:focus { transform: none; }
-    .eyebrow { font-size: .71rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-    .delivery-bar { padding: 8px 16px; text-align: center; background: var(--forest); color: var(--cream); }
-    .delivery-bar p { font-size: .72rem; font-weight: 600; letter-spacing: .08em; }
-
-    .site-header { position: sticky; top: 0; z-index: 2; background: var(--paper); border-bottom: 1px solid var(--line); }
-    .nav { min-height: 83px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px 26px; padding-block: 10px; }
-    .wordmark { grid-column: 2; grid-row: 1; font: clamp(2.1rem, 4vw, 3.25rem)/1 var(--serif); text-decoration: none; letter-spacing: -.025em; white-space: nowrap; }
-    .nav-group { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px); }
-    .nav-group:first-of-type { grid-area: 1 / 1; }
-    .nav-group:last-of-type { grid-area: 1 / 3; justify-content: end; }
-    .nav-group > a, .nav-dropdown > summary { display: block; padding-block: 8px; font-size: .75rem; font-weight: 600; letter-spacing: .075em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
-    .nav-group > a:hover, .nav-dropdown > summary:hover, .nav-dropdown[open] > summary { text-decoration: underline; }
-    .nav-dropdown { position: relative; }
-    .nav-dropdown > summary { list-style: none; cursor: pointer; }
-    .nav-dropdown > summary::-webkit-details-marker { display: none; }
-    .nav-dropdown > summary::after {
-      content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 0 3px 7px;
-      border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg);
-    }
-    .nav-menu {
-      position: absolute; top: 100%; left: 0; min-width: 198px; margin: 0;
-      padding: 6px; list-style: none; background: var(--cream); border: 1px solid var(--line); box-shadow: 0 10px 22px #22300c23;
-    }
-    .nav-menu a { display: block; padding: 9px 11px; font-size: .86rem; text-decoration: none; }
-    .nav-menu a:hover, .nav-menu a:focus-visible { background: #e6e9da; text-decoration: underline; }
-
-    .hero { position: relative; background: #353e23; }
-    .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% 52%; }
-    .hero-inner { position: relative; display: flex; align-items: center; min-height: clamp(520px, 48vw, 660px); padding-block: 50px; }
-    .hero-card {
-      width: min(445px, 45%);
-      padding: clamp(26px, 3.4vw, 46px);
-      background: var(--paper);
-      border-top: 3px solid var(--olive);
-      box-shadow: 0 12px 36px #141b1026;
-    }
-    .hero-card .eyebrow { color: var(--olive); }
-    h1 { margin-top: 12px; font-size: clamp(2.85rem, 5.2vw, 4.55rem); line-height: .89; letter-spacing: -.023em; }
-    h1 em { display: block; }
-    .intro { max-width: 33ch; margin-top: 19px; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; }
-    .hero-link { font-size: .81rem; font-weight: 600; }
-    .hero-link:hover { color: var(--olive); text-decoration-thickness: 2px; }
-    .order-button {
-      display: inline-block;
-      padding: 13px 19px;
-      background: var(--forest);
-      color: var(--cream);
-      border: 0;
-      font: 700 .79rem/1.55 var(--sans);
-      letter-spacing: .055em;
-    }
-
-    .section { padding-block: clamp(52px, 7.5vw, 100px); }
-    .box-intro { text-align: center; }
-    .box-intro > p { max-width: 49ch; margin: 14px auto 0; color: var(--muted); }
-    .rail { --rail-gap: clamp(12px, 2.4vw, 26px); --rail-card: 29%; margin-top: clamp(25px, 4vw, 46px); }
-    .rail-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 12px; }
-    .rail-toolbar h3 { font-size: clamp(1.65rem, 2.6vw, 2.2rem); }
-    .rail-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
-    .rail-controls[hidden] { display: none; }
-    .rail-controls button {
-      padding: 8px 12px; color: var(--forest); background: transparent; border: 1px solid #9da686;
-      font: 600 .78rem/1.3 var(--sans); cursor: pointer;
-    }
-    .rail-controls button:hover:not(:disabled) { color: var(--cream); background: var(--forest); border-color: var(--forest); }
-    .rail-controls button:disabled { opacity: .47; cursor: default; }
-    .rail-status { min-width: 64px; color: var(--muted); font-size: .78rem; text-align: center; white-space: nowrap; }
-    .rail-track {
-      position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--rail-card); gap: var(--rail-gap);
-      padding-block: 3px 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
-      scrollbar-width: thin; scrollbar-color: #858f72 #e7e9dc;
-    }
-    .rail-track > * { min-width: 0; scroll-snap-align: start; }
-    .ingredient-rail { --rail-card: 18.6%; }
-    .product-stage { position: relative; aspect-ratio: 1.35; background: #ebe8de; overflow: hidden; }
-    .product-stage img { position: absolute; inset: 0; width: 100%; height: 100%; padding: clamp(13px, 2.5vw, 30px); object-fit: contain; }
-    .packaging-track figure:nth-child(2) .product-stage { background: #e5e7db; }
-    .packaging-track figure:nth-child(-n+2) .product-stage img { filter: drop-shadow(0 8px 11px #252b1929); }
-    .ingredient-track .product-stage { aspect-ratio: 1.13; background: #f0ede3; }
-    .product-caption { margin-top: 9px; font: clamp(1.38rem, 2.55vw, 1.95rem)/1.04 var(--serif); }
-    .product-caption span { display: block; margin-top: 5px; color: var(--muted); font: .89rem/1.45 var(--sans); }
-    .secondary-caption { font-size: clamp(1.28rem, 2.2vw, 1.65rem); }
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      .product-stage img { transition: transform .22s ease; }
-      .rail-track figure:hover .product-stage img { transform: scale(1.055); }
-    }
-
-    .reviews { background: #e5e7d8; }
-    .review-rail { --rail-card: 30%; }
-    .review-rail .rail-toolbar { justify-content: flex-end; }
-    .review-card {
-      height: 100%; padding: clamp(18px, 3vw, 32px); background: var(--cream); border: 1px solid #c9cdb8;
-    }
-    .review-stars { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--olive); font-size: .85rem; letter-spacing: .13em; margin-bottom: 11px; }
-    .review-label { color: var(--muted); font-size: .75rem; letter-spacing: 0; }
-    .review-card h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
-    .review-card blockquote { margin-top: 12px; color: var(--muted); }
-
-    .ingredients { background: #f9f7ef; border-block: 1px solid var(--line); }
-    .recipe-feature { display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; min-height: 350px; gap: 20px 42px; padding: clamp(25px, 5vw, 64px); background: #e5e7d8; }
-    .recipe-feature .eyebrow { margin-bottom: 11px; color: var(--olive); }
-    .recipe-feature h2 { max-width: 10ch; }
-    .recipe-feature h2 + p { margin-top: 14px; max-width: 31ch; }
-    .meal-plate { display: block; justify-self: center; width: min(100%, 390px); height: auto; filter: drop-shadow(0 16px 15px #252b1940); }
-
-    .process-inner { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: clamp(30px, 6.7vw, 88px); }
-    .steps { display: grid; gap: 13px; margin-top: 22px; padding: 0; list-style: none; }
-    .steps li { border-top: 1px solid var(--line); padding-top: 13px; }
-    .steps h3 { font-size: clamp(1.72rem, 3vw, 2.22rem); }
-    .steps p { margin-top: 5px; color: var(--muted); max-width: 39ch; }
-    .unpacking-photo { width: 100%; height: auto; aspect-ratio: 1.16; object-fit: cover; object-position: 54% center; }
-
-    .sourcing { background: #e5e7d8; }
-    .sourcing-inner { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(30px, 7vw, 104px); }
-    .sourcing-photo { aspect-ratio: 1.4; height: auto; object-fit: cover; }
-    .sourcing-copy p { max-width: 37ch; margin-top: 17px; }
-
-    .pricing { background: var(--olive); color: var(--cream); }
-    .pricing-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px 56px; }
-    .pricing-details { border-left: 1px solid #a0ac7e; padding-left: clamp(22px, 5vw, 68px); }
-    .price { font: clamp(4.1rem, 8vw, 7.5rem)/.84 var(--serif); }
-    .price small { font: 600 1rem/1.6 var(--sans); }
-    .pricing-details p + p { margin-top: 14px; }
-    .site-footer { background: var(--forest); color: var(--cream); padding-block: 24px; }
-    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 22px; font-size: .84rem; }
-
-    @media (max-width: 760px) {
-      html { scroll-padding-top: 100px; }
-      .wrap { width: calc(100% - 36px); }
-      .nav { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 13px; min-height: 0; padding-block: 9px 5px; }
-      .wordmark { width: 100%; text-align: center; font-size: 2.25rem; }
-      .nav-group { gap: 13px; }
-      .nav-group > a, .nav-dropdown > summary { padding-block: 6px; font-size: .68rem; }
-      .nav-dropdown { position: static; }
-      .nav-menu { right: 0; min-width: 0; }
-      .hero { background: var(--paper); }
-      .hero-photo { position: static; aspect-ratio: 1.23; height: auto; object-position: 75% center; background: #353e23; }
-      .hero-inner { display: block; min-height: 0; padding-block: 0; margin-top: -42px; }
-      .hero-card { width: min(100%, 500px); margin-inline: auto; padding: 23px; box-shadow: 0 8px 24px #25301416; }
-      h1 { font-size: clamp(2.75rem, 13vw, 4.75rem); }
-      .intro { font-size: .95rem; margin-top: 13px; }
-      .hero-actions { margin-top: 17px; }
-      .sourcing-inner, .pricing-inner, .recipe-feature, .process-inner { grid-template-columns: 1fr; }
-      .recipe-feature { min-height: 0; gap: 22px; }
-      .recipe-feature h2 { max-width: 100%; }
-      .meal-plate { width: min(80%, 330px); }
-      .unpacking-photo { aspect-ratio: 1.4; }
-      .pricing-details { padding-left: 0; padding-top: 22px; border-left: 0; border-top: 1px solid #a0ac7e; }
-    }
-
-    @media (max-width: 960px) {
-      .rail { --rail-card: 43%; }
-      .ingredient-rail { --rail-card: 28%; }
-      .review-rail { --rail-card: 43%; }
-    }
-    @media (max-width: 540px) {
-      .rail { --rail-card: 74%; }
-      .ingredient-rail { --rail-card: 44%; }
-      .review-rail { --rail-card: 87%; }
-    }
-  </style>
+  <meta name="theme-color" content="#1f3d43">
+  <meta name="description" content="Three dinners for two, packed in our local kitchen. Origin Kitchen delivers never-frozen meal kits in Johnson County, Kansas.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Origin Kitchen | Tonight, we eat in.">
+  <meta property="og:description" content="Local meal kits for Johnson County. Three dinners for two, delivered.">
+  <meta property="og:image" content="https://ram4057.github.io/origin-kitchen/images/supper-1440.webp">
+  <meta property="og:image:alt" content="Roast chicken with broccolini, potatoes and a charred lemon.">
+  <title>Origin Kitchen | Local meal kits in Johnson County</title>
+  <link rel="icon" type="image/svg+xml" href="images/market-sprout.svg">
+  <link rel="preload" href="fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script defer src="site.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="delivery-bar"><p>Delivery included in Johnson County, Kansas</p></div>
-
+  <div class="delivery-bar">Delivery included in Johnson County, Kansas</div>
   <header class="site-header">
-    <nav class="wrap nav" aria-label="Page sections">
-      <a class="wordmark" href="#home">Origin Kitchen</a>
-      <div class="nav-group">
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="wordmark" href="#home"><img src="images/market-sprout.svg" alt="" width="36" height="36">Origin Kitchen</a>
+      <div class="nav-group nav-left">
         <details class="nav-dropdown" name="site-menu">
-          <summary>The box</summary>
+          <summary>The weekly box</summary>
           <ul class="nav-menu">
-            <li><a href="#how-it-works">Explore the packaging</a></li>
-            <li><a href="#process">How delivery works</a></li>
+            <li><a href="#how-it-works">Inside the box</a></li>
+            <li><a href="#process">How it works</a></li>
+            <li><a href="#pricing">Box pricing</a></li>
           </ul>
         </details>
-        <details class="nav-dropdown" name="site-menu">
-          <summary>Our ingredients</summary>
-          <ul class="nav-menu">
-            <li><a href="#ingredients">Explore the ingredients</a></li>
-            <li><a href="#sourcing">Where they come from</a></li>
-          </ul>
-        </details>
+        <a href="#ingredients">On the menu</a>
       </div>
-      <div class="nav-group">
-        <a href="#reviews">Reviews</a>
+      <div class="nav-group nav-right">
+        <details class="nav-dropdown" name="site-menu">
+          <summary>Our kitchen</summary>
+          <ul class="nav-menu">
+            <li><a href="#sourcing">Our produce</a></li>
+            <li><a href="#film">Watch the film</a></li>
+            <li><a href="#reviews">Table talk</a></li>
+          </ul>
+        </details>
         <a href="#pricing">Pricing</a>
       </div>
+      <details class="mobile-menu">
+        <summary><span class="menu-glyph" aria-hidden="true"></span>Menu</summary>
+        <ul class="nav-menu">
+          <li><a href="#how-it-works">Inside the box</a></li>
+          <li><a href="#ingredients">On the menu</a></li>
+          <li><a href="#process">How it works</a></li>
+          <li><a href="#reviews">Table talk</a></li>
+          <li><a href="#sourcing">Our produce</a></li>
+          <li><a href="#film">Watch the film</a></li>
+          <li><a href="#pricing">Box pricing</a></li>
+        </ul>
+      </details>
+      <a class="nav-shortcut" href="#pricing">Pricing</a>
     </nav>
   </header>
 
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
-      <picture>
-        <source media="(max-width: 760px)" type="image/webp"
-          srcset="images/dinner-table-mobile-480.webp 480w, images/dinner-table-mobile-800.webp 800w, images/dinner-table-mobile-960.webp 960w" sizes="100vw">
-        <source type="image/webp"
-          srcset="images/dinner-table-960.webp 960w, images/dinner-table-1440.webp 1440w, images/dinner-table-1858.webp 1858w" sizes="100vw">
-        <img class="hero-photo" src="images/dinner-table.jpg" alt="Roasted chicken and vegetables served on an olive linen table" fetchpriority="high" width="1858" height="846">
+      <picture class="hero-photo-wrap">
+        <source media="(max-width: 740px)" srcset="images/supper-mobile-480.webp 480w, images/supper-mobile-800.webp 800w" sizes="100vw">
+        <img class="hero-photo" src="images/supper-960.webp"
+          srcset="images/supper-960.webp 960w, images/supper-1440.webp 1440w, images/supper-1920.webp 1920w" sizes="61vw"
+          width="1440" height="720" fetchpriority="high"
+          alt="Roast chicken, broccolini, potatoes and a charred lemon on a blue-rimmed plate.">
       </picture>
-      <div class="wrap hero-inner">
-        <div class="hero-card">
-          <p class="eyebrow">Local meal kits</p>
-          <h1 id="hero-title">Dinner starts <em>close to home.</em></h1>
-          <p class="intro">Fresh, never-frozen ingredients and three weeknight recipes for busy families.</p>
-          <div class="hero-actions">
-            <button class="order-button" type="button">Order your first box</button>
-            <a class="hero-link" href="#how-it-works">See what’s inside</a>
-          </div>
+      <div class="hero-copy">
+        <p class="kicker">Local meal kits</p>
+        <h1 id="hero-title">Tonight, <em>we eat in.</em></h1>
+        <p class="intro">Three dinners for two, made with local, never-frozen ingredients. We bring the box. You put dinner on the table.</p>
+        <div class="hero-actions">
+          <button class="order-button" type="button">Order your first box</button>
+          <a class="hero-link" href="#film"><span class="play-triangle" aria-hidden="true"></span>Watch the film</a>
         </div>
       </div>
     </section>
@@ -256,19 +83,19 @@
     <section class="section" id="how-it-works" aria-labelledby="box-title">
       <div class="wrap">
         <header class="box-intro">
-          <h2 id="box-title">Three dinners for two.</h2>
-          <p>Open the box and you’ll find portioned ingredients and a recipe card for each dinner.</p>
+          <div><p class="kicker">The weekly box</p><h2 id="box-title">What’s inside.</h2></div>
+          <p>Each dinner has its own portioned ingredients and recipe card. We tuck everything into an insulated carton with reusable gel packs.</p>
         </header>
         <div class="rail" data-rail>
           <div class="rail-toolbar">
-            <h3>Packaging and recipe cards</h3>
+            <h3>The packaging</h3>
             <div class="rail-controls" hidden>
               <button type="button" data-direction="-1" aria-controls="packaging-rail" aria-label="Previous packaging item">Previous</button>
               <span class="rail-status"></span>
               <button type="button" data-direction="1" aria-controls="packaging-rail" aria-label="Next packaging item">Next</button>
             </div>
           </div>
-          <div class="rail-track packaging-track" id="packaging-rail" tabindex="0" role="region" aria-label="Packaging and recipe cards">
+          <div class="rail-track packaging-track" id="packaging-rail" tabindex="0" role="region" aria-label="The packaging">
             <figure>
               <div class="product-stage">
                 <img src="images/cutouts/weekly-carton-420.webp"
@@ -283,7 +110,7 @@
               <div class="product-stage">
                 <img src="images/cutouts/insulated-box-420.webp"
                   srcset="images/cutouts/insulated-box-420.webp 420w, images/cutouts/insulated-box-720.webp 720w"
-                  sizes="(max-width: 540px) 45vw, (max-width: 960px) 29vw, 250px"
+                  sizes="(max-width: 540px) 70vw, (max-width: 960px) 38vw, 345px"
                   alt="" width="420" height="412" loading="lazy" decoding="async" fetchpriority="low">
               </div>
               <figcaption class="product-caption">Inside the insulated box
@@ -317,28 +144,33 @@
 
     <section class="section ingredients" id="ingredients" aria-labelledby="ingredients-title">
       <div class="wrap">
-        <div class="recipe-feature">
-          <div>
-            <p class="eyebrow">An example dinner</p>
-            <h2 id="ingredients-title">Herb-roasted chicken.</h2>
-            <p>A weeknight dinner for two, from the ingredients in your box to the finished plate.</p>
+        <div class="menu-feature">
+          <img class="recipe-photo" src="images/kitchen-detail-480.webp"
+            srcset="images/kitchen-detail-480.webp 480w, images/kitchen-detail-800.webp 800w" sizes="(max-width: 365px) 90vw, (max-width: 960px) 41vw, 350px"
+            width="480" height="600" alt="A cook spoons pan sauce over roast chicken." loading="lazy" decoding="async">
+          <div class="menu-copy">
+            <p class="kicker">On the menu</p>
+            <h2 id="ingredients-title">Herb-roasted <em>chicken.</em></h2>
+            <p>Roast the chicken with gold potatoes. Finish with a squeeze of lemon and spoon the pan juices over the broccolini.</p>
           </div>
-          <img class="meal-plate" src="images/cutouts/finished-plate-420.webp"
-            srcset="images/cutouts/finished-plate-420.webp 411w, images/cutouts/finished-plate-540.webp 528w, images/cutouts/finished-plate-620.webp 607w"
-            sizes="(max-width: 760px) min(67vw, 330px), 390px"
-            alt="Roasted chicken, tomatoes, potatoes and broccolini on a ceramic plate"
-            width="411" height="420" loading="lazy" decoding="async" fetchpriority="low">
+          <figure class="plate-figure">
+            <img class="meal-plate" src="images/cutouts/finished-plate-420.webp"
+              srcset="images/cutouts/finished-plate-420.webp 411w, images/cutouts/finished-plate-540.webp 528w"
+              sizes="(max-width: 960px) 0px, 270px" width="411" height="420" loading="lazy" decoding="async"
+              alt="Roasted chicken, tomatoes and potatoes on a ceramic plate.">
+            <figcaption>Dinner for two</figcaption>
+          </figure>
         </div>
         <div class="rail ingredient-rail" data-rail>
           <div class="rail-toolbar">
-            <h3>The ingredients</h3>
+            <h3>In this recipe</h3>
             <div class="rail-controls" hidden>
               <button type="button" data-direction="-1" aria-controls="ingredient-rail" aria-label="Previous ingredient">Previous</button>
               <span class="rail-status"></span>
               <button type="button" data-direction="1" aria-controls="ingredient-rail" aria-label="Next ingredient">Next</button>
             </div>
           </div>
-          <div class="rail-track ingredient-track" id="ingredient-rail" tabindex="0" role="region" aria-label="The ingredients">
+          <div class="rail-track ingredient-track" id="ingredient-rail" tabindex="0" role="region" aria-label="In this recipe">
             <figure>
               <div class="product-stage">
                 <img src="images/cutouts/chicken-tray.webp"
@@ -386,190 +218,153 @@
       </div>
     </section>
 
-    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
-      <div class="wrap">
-        <header class="box-intro">
-          <h2 id="reviews-title">Sample reviews.</h2>
-          <p>Fictional reviews for the Marketing Fair.</p>
-        </header>
-        <div class="rail review-rail" data-rail>
-          <div class="rail-toolbar">
-            <div class="rail-controls" hidden>
-              <button type="button" data-direction="-1" aria-controls="review-rail" aria-label="Previous sample review">Previous</button>
-              <span class="rail-status"></span>
-              <button type="button" data-direction="1" aria-controls="review-rail" aria-label="Next sample review">Next</button>
-            </div>
-          </div>
-          <div class="rail-track review-track" id="review-rail" tabindex="0" role="region" aria-label="Fictional sample reviews">
-            <article class="review-card">
-              <p class="review-stars"><span aria-hidden="true">★★★★★</span><span class="review-label">Fictional sample</span></p>
-              <h3>Dinner after work</h3>
-              <blockquote>“On the nights I get home late, I’d be glad to have dinner picked out already.”</blockquote>
-            </article>
-            <article class="review-card">
-              <p class="review-stars"><span aria-hidden="true">★★★★★</span><span class="review-label">Fictional sample</span></p>
-              <h3>Easy to unpack</h3>
-              <blockquote>“I like that the chicken has its own sealed tray. I’d know what needs to go straight in the fridge.”</blockquote>
-            </article>
-            <article class="review-card">
-              <p class="review-stars"><span aria-hidden="true">★★★★★</span><span class="review-label">Fictional sample</span></p>
-              <h3>A card on the counter</h3>
-              <blockquote>“I’d rather glance at a recipe card while I cook than keep reaching for my phone.”</blockquote>
-            </article>
-            <article class="review-card">
-              <p class="review-stars"><span aria-hidden="true">★★★★★</span><span class="review-label">Fictional sample</span></p>
-              <h3>A week off when I need it</h3>
-              <blockquote>“When we’re out of town, I’d skip that week and get a box when we’re back.”</blockquote>
-            </article>
-          </div>
+    <section class="section process" id="process" aria-labelledby="process-title">
+      <div class="wrap process-inner">
+        <img class="unpacking-photo" src="images/unpacking-at-home-520.webp"
+          srcset="images/unpacking-at-home-520.webp 520w, images/unpacking-at-home-800.webp 800w, images/unpacking-at-home-960.webp 960w"
+          sizes="(max-width: 740px) 90vw, (max-width: 1400px) 50vw, 690px" alt="A cook lifting a meal pouch out of the insulated Origin Kitchen box."
+          width="520" height="347" loading="lazy" decoding="async">
+        <div class="process-copy">
+          <h2 id="process-title">From box to table.</h2>
+          <ol class="steps">
+            <li><h3>Pick your dinners</h3><p>Choose three recipes for the week.</p></li>
+            <li><h3>We deliver</h3><p>We pack your box in our local kitchen and deliver it within 36 hours. Refrigerate the ingredients when you bring it in.</p></li>
+            <li><h3>You cook</h3><p>Set out the recipe card, open the pouches, and get dinner going.</p></li>
+          </ol>
         </div>
       </div>
     </section>
 
-    <section class="section process" id="process" aria-labelledby="process-title">
-      <div class="wrap process-inner">
-        <div>
-          <h2 id="process-title">How it works.</h2>
-          <ol class="steps" role="list">
-            <li>
-              <h3>Pick dinners</h3>
-              <p>Choose three recipes for the week.</p>
-            </li>
-            <li>
-              <h3>We deliver</h3>
-              <p>We pack your kit in our local kitchen and deliver it within 36 hours.</p>
-            </li>
-            <li>
-              <h3>You cook</h3>
-              <p>Follow the recipe card with the ingredients in your box.</p>
-            </li>
-          </ol>
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap rail review-rail" data-rail>
+        <div class="review-heading">
+          <h2 id="reviews-title">Table talk.</h2>
+          <div class="rail-controls" hidden>
+            <button type="button" data-direction="-1" aria-controls="review-rail" aria-label="Previous table note">Previous</button>
+            <span class="rail-status"></span>
+            <button type="button" data-direction="1" aria-controls="review-rail" aria-label="Next table note">Next</button>
+          </div>
         </div>
-        <img class="unpacking-photo" src="images/unpacking-at-home-520.webp"
-          srcset="images/unpacking-at-home-520.webp 520w, images/unpacking-at-home-800.webp 800w, images/unpacking-at-home-960.webp 960w"
-          sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1268px) 55vw, 655px"
-          alt="A home cook lifting a kraft meal pouch out of an insulated Origin Kitchen box"
-          width="520" height="347" loading="lazy" decoding="async" fetchpriority="low">
+        <div class="rail-track review-track" id="review-rail" tabindex="0" role="region" aria-label="Notes from around the table">
+          <article class="review-card"><h3>After practice</h3><blockquote>“If dinner’s already picked out, we can head straight home after practice.”</blockquote></article>
+          <article class="review-card"><h3>At the stove</h3><blockquote>“Give me a recipe card I can get flour on. My phone can stay in the other room.”</blockquote></article>
+          <article class="review-card"><h3>At the table</h3><blockquote>“I call dibs on the crispy potatoes at the edge of the pan.”</blockquote></article>
+          <article class="review-card"><h3>Out of town</h3><blockquote>“Some weeks we’re barely home. Being able to skip a box makes sense for us.”</blockquote></article>
+        </div>
       </div>
     </section>
 
     <section class="section sourcing" id="sourcing" aria-labelledby="sourcing-title">
       <div class="wrap sourcing-inner">
-        <picture>
-          <source type="image/webp"
-            srcset="images/local-produce-640.webp 640w, images/local-produce-800.webp 800w, images/local-produce-1200.webp 1200w"
-            sizes="(max-width: 760px) calc(100vw - 36px), (max-width: 1268px) 49vw, 592px">
-          <img class="sourcing-photo" src="images/local-produce.jpg" alt="Fresh tomatoes, carrots, zucchini and herbs in a wooden produce crate" width="1200" height="800" loading="lazy" decoding="async" fetchpriority="low">
-        </picture>
         <div class="sourcing-copy">
-          <h2 id="sourcing-title">Know where it came from.</h2>
-          <p>Our produce comes from Liberty Fruit in Kansas City. Scan the QR code in your box to see the source of every ingredient.</p>
+          <p class="kicker">Kansas City produce</p>
+          <h2 id="sourcing-title">Know what’s on your plate.</h2>
+          <p>Our produce comes from Liberty Fruit in Kansas City. Scan the QR code in your box to see where each ingredient came from.</p>
         </div>
+        <picture>
+          <source type="image/webp" srcset="images/local-produce-640.webp 640w, images/local-produce-800.webp 800w, images/local-produce-1200.webp 1200w"
+            sizes="(max-width: 740px) 90vw, (max-width: 1400px) 47vw, 620px">
+          <img class="sourcing-photo" src="images/local-produce.jpg" alt="Tomatoes, carrots and fresh herbs in a wooden produce crate."
+            width="1200" height="800" loading="lazy" decoding="async">
+        </picture>
+      </div>
+    </section>
+    <section class="film wrap" id="film" aria-label="The Origin Kitchen film">
+      <div class="film-frame">
+        <a class="film-launch" href="media/origin-kitchen-film.mp4" data-mobile-src="media/origin-kitchen-film-mobile.mp4" aria-label="Play From our kitchen, a 58-second film">
+          <img src="media/film-poster.webp" width="960" height="540" alt="" loading="lazy" decoding="async">
+          <span class="film-play" aria-hidden="true"><span class="play-triangle"></span></span>
+          <span class="film-caption"><span class="kicker">Origin Kitchen Film &nbsp; / &nbsp; 0:58</span><strong>From our kitchen.</strong></span>
+        </a>
       </div>
     </section>
 
     <section class="section pricing" id="pricing" aria-labelledby="price-title">
       <div class="wrap pricing-inner">
-        <h2 id="price-title">Your weekly box.</h2>
-        <div class="pricing-details">
-          <p class="price">$90 <small>per week</small></p>
-          <p>$15 a serving. Delivery included. Skip any week.</p>
-        </div>
+        <div class="price-copy"><p class="kicker">The weekly box</p><h2 id="price-title">Three dinners for two.</h2></div>
+        <div class="price-details"><p class="price">$90 <small>per week</small></p><p>$15 a serving. Delivery included. Skip any week.</p></div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <p>Ryan Mitchell and Grant Warren</p>
-      <p>Student project, not a real business.</p>
+    <div class="wrap">
+      <div class="footer-main">
+        <div class="footer-brand"><a class="footer-mark" href="#home">Origin Kitchen</a><p>Johnson County, Kansas</p></div>
+        <div><p class="footer-title">The kitchen</p>
+          <nav class="footer-links" aria-label="Footer navigation"><a href="#ingredients">On the menu</a><a href="#sourcing">Our produce</a><a href="#film">Watch the film</a></nav>
+        </div>
+        <div><p class="footer-title">Pass it along</p>
+          <div class="footer-links">
+            <a id="facebook-share" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fram4057.github.io%2Forigin-kitchen%2F">Share on Facebook</a>
+            <button id="copy-link" type="button" hidden>Copy page link</button>
+            <span class="share-result" role="status"></span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-end"><span>Ryan Mitchell &amp; Grant Warren</span>
+        <details class="credit"><summary>student made</summary><p>Origin Kitchen is our class Marketing Fair project. We wrote the voices in Table talk for the project.</p></details>
+      </div>
     </div>
   </footer>
-  <script>
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const nearbyGalleries = new IntersectionObserver((entries, observer) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        for (const image of entry.target.querySelectorAll("img[loading='lazy']")) image.loading = "eager";
-        observer.unobserve(entry.target);
-      }
-    }, { rootMargin: "180px 0px" });
+  <script id="local-captions" type="text/vtt">WEBVTT
 
-    for (const rail of document.querySelectorAll("[data-rail]")) {
-      const track = rail.querySelector(".rail-track");
-      const controls = rail.querySelector(".rail-controls");
-      const previous = rail.querySelector("[data-direction='-1']");
-      const next = rail.querySelector("[data-direction='1']");
-      const status = rail.querySelector(".rail-status");
-      const cards = Array.from(track.children);
+00:00:00.000 --> 00:00:00.800
+[Instrumental music]
 
-      function updateRail() {
-        const end = track.scrollWidth - track.clientWidth;
-        previous.disabled = track.scrollLeft <= 1;
-        next.disabled = track.scrollLeft >= end - 1;
-        controls.hidden = end <= 1;
+00:00:00.800 --> 00:00:03.700
+Busy week? Dinner still matters.
 
-        const visible = cards.filter((card) => {
-          const left = card.offsetLeft - track.scrollLeft;
-          return left >= -2 && left + card.offsetWidth <= track.clientWidth + 2;
-        });
-        if (!visible.length) return;
-        const first = cards.indexOf(visible[0]) + 1;
-        const last = cards.indexOf(visible[visible.length - 1]) + 1;
-        status.textContent = (first === last ? first : first + "–" + last) + " of " + cards.length;
-      }
+00:00:04.600 --> 00:00:06.520
+Most meal kits are frozen.
 
-      for (const button of [previous, next]) {
-        button.addEventListener("click", () => {
-          const step = cards[1].offsetLeft - cards[0].offsetLeft;
-          track.scrollBy({
-            left: step * Number(button.dataset.direction),
-            behavior: reducedMotion.matches ? "instant" : "smooth",
-          });
-          updateRail();
-        });
-      }
+00:00:07.200 --> 00:00:08.260
+Salty.
 
-      track.addEventListener("scroll", updateRail, { passive: true });
-      new ResizeObserver(updateRail).observe(track);
-      if (track.querySelector("img")) nearbyGalleries.observe(track);
-      updateRail();
-    }
+00:00:08.500 --> 00:00:09.460
+Leaky.
 
-    const menus = document.querySelectorAll(".nav-dropdown");
-    for (const menu of menus) {
-      const summary = menu.querySelector("summary");
-      let openedByHover = false;
-      menu.addEventListener("pointerenter", (event) => {
-        if (event.pointerType !== "mouse" || menu.open) return;
-        openedByHover = true;
-        menu.open = true;
-      });
-      menu.addEventListener("pointerleave", (event) => {
-        if (event.pointerType === "mouse" && openedByHover && !menu.contains(document.activeElement)) menu.open = false;
-      });
-      menu.addEventListener("toggle", () => {
-        if (!menu.open) openedByHover = false;
-      });
-      summary.addEventListener("click", (event) => {
-        if (!event.detail || !openedByHover || !menu.open) return;
-        event.preventDefault();
-        openedByHover = false;
-      });
-      menu.addEventListener("keydown", (event) => {
-        if (event.key !== "Escape" || !menu.open) return;
-        menu.open = false;
-        summary.focus();
-      });
-      menu.addEventListener("focusout", (event) => {
-        if (!menu.contains(event.relatedTarget) && !menu.matches(":hover")) menu.open = false;
-      });
-    }
-    document.addEventListener("click", (event) => {
-      for (const menu of menus) {
-        if (!menu.contains(event.target) || event.target.closest(".nav-menu a")) menu.open = false;
-      }
-    });
-  </script>
+00:00:10.100 --> 00:00:11.080
+Ours aren't.
+
+00:00:12.300 --> 00:00:17.290
+This is Origin Kitchen.
+Fresh, local, and never frozen.
+
+00:00:17.800 --> 00:00:21.960
+Our produce comes from Liberty Fruit Company,
+right here in Kansas City.
+
+00:00:23.000 --> 00:00:26.670
+Every meal is prepped by hand
+in our Johnson County kitchen,
+
+00:00:26.670 --> 00:00:29.260
+then vacuum-sealed, so nothing leaks.
+
+00:00:30.000 --> 00:00:31.850
+Packed like it matters.
+
+00:00:32.600 --> 00:00:35.140
+At your door within 36 hours.
+
+00:00:36.200 --> 00:00:39.640
+Scan the box, and see exactly
+where your food came from.
+
+00:00:40.600 --> 00:00:45.010
+Three dinners for two.
+$90 a week. Skip anytime.
+
+00:00:46.000 --> 00:00:50.240
+And for every 25 meals,
+we give one to a local food bank.
+
+00:00:51.300 --> 00:00:55.560
+Origin Kitchen.
+Bring family back to the dinner table.
+
+00:00:55.560 --> 00:00:58.000
+[Music fades]</script>
 </body>
 </html>

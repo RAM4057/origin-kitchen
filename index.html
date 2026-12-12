@@ -27,7 +27,7 @@
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-padding-top: 96px; }
     body { margin: 0; background: var(--paper); color: var(--forest); font: 1rem/1.65 var(--sans); }
-    h1, h2, h3, p, ol, figure { margin: 0; }
+    h1, h2, h3, p, ol, figure, blockquote { margin: 0; }
     h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: .98; }
     h2 { font-size: clamp(2.9rem, 5.7vw, 5.35rem); letter-spacing: -.022em; }
     h3 { font-size: clamp(1.85rem, 3vw, 2.65rem); }
@@ -48,8 +48,21 @@
     .nav-group { display: flex; align-items: center; gap: clamp(14px, 3vw, 32px); }
     .nav-group:first-of-type { grid-area: 1 / 1; }
     .nav-group:last-of-type { grid-area: 1 / 3; justify-content: end; }
-    .nav-group a { padding-block: 8px; font-size: .75rem; font-weight: 600; letter-spacing: .075em; text-decoration: none; text-transform: uppercase; }
-    .nav-group a:hover { text-decoration: underline; }
+    .nav-group > a, .nav-dropdown > summary { display: block; padding-block: 8px; font-size: .75rem; font-weight: 600; letter-spacing: .075em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+    .nav-group > a:hover, .nav-dropdown > summary:hover, .nav-dropdown[open] > summary { text-decoration: underline; }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > summary { list-style: none; cursor: pointer; }
+    .nav-dropdown > summary::-webkit-details-marker { display: none; }
+    .nav-dropdown > summary::after {
+      content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 0 3px 7px;
+      border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg);
+    }
+    .nav-menu {
+      position: absolute; top: 100%; left: 0; min-width: 198px; margin: 0;
+      padding: 6px; list-style: none; background: var(--cream); border: 1px solid var(--line); box-shadow: 0 10px 22px #22300c23;
+    }
+    .nav-menu a { display: block; padding: 9px 11px; font-size: .86rem; text-decoration: none; }
+    .nav-menu a:hover, .nav-menu a:focus-visible { background: #e6e9da; text-decoration: underline; }
 
     .hero { position: relative; background: #353e23; }
     .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 65% 52%; }
@@ -65,9 +78,11 @@
     h1 { margin-top: 12px; font-size: clamp(2.85rem, 5.2vw, 4.55rem); line-height: .89; letter-spacing: -.023em; }
     h1 em { display: block; }
     .intro { max-width: 33ch; margin-top: 19px; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 24px; }
+    .hero-link { font-size: .81rem; font-weight: 600; }
+    .hero-link:hover { color: var(--olive); text-decoration-thickness: 2px; }
     .order-button {
       display: inline-block;
-      margin-top: 24px;
       padding: 13px 19px;
       background: var(--forest);
       color: var(--cream);
@@ -79,19 +94,48 @@
     .section { padding-block: clamp(52px, 7.5vw, 100px); }
     .box-intro { text-align: center; }
     .box-intro > p { max-width: 49ch; margin: 14px auto 0; color: var(--muted); }
-    .carton-grid, .packing-items, .ingredient-grid { display: grid; gap: clamp(12px, 2.4vw, 28px); }
-    .carton-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(28px, 4vw, 48px); }
-    .packing-items { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(24px, 4vw, 44px); }
-    .ingredient-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: clamp(24px, 4vw, 42px); }
-    .product-stage { position: relative; aspect-ratio: 2.14; background: #ebe8de; overflow: hidden; }
-    .product-stage img { position: absolute; inset: 0; width: 100%; height: 100%; padding: clamp(12px, 2.4vw, 26px); object-fit: contain; }
-    .carton-grid .product-stage { aspect-ratio: 1.64; background: #e8e7db; }
-    .carton-grid figure + figure .product-stage { background: #e5e7db; }
-    .carton-grid .product-stage img { padding: clamp(15px, 3vw, 36px); filter: drop-shadow(0 9px 12px #252b192f); }
-    .ingredient-grid .product-stage { aspect-ratio: 1.13; background: #f0ede3; }
+    .rail { --rail-gap: clamp(12px, 2.4vw, 26px); --rail-card: 29%; margin-top: clamp(25px, 4vw, 46px); }
+    .rail-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 12px; }
+    .rail-toolbar h3 { font-size: clamp(1.65rem, 2.6vw, 2.2rem); }
+    .rail-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+    .rail-controls[hidden] { display: none; }
+    .rail-controls button {
+      padding: 8px 12px; color: var(--forest); background: transparent; border: 1px solid #9da686;
+      font: 600 .78rem/1.3 var(--sans); cursor: pointer;
+    }
+    .rail-controls button:hover:not(:disabled) { color: var(--cream); background: var(--forest); border-color: var(--forest); }
+    .rail-controls button:disabled { opacity: .47; cursor: default; }
+    .rail-status { min-width: 64px; color: var(--muted); font-size: .78rem; text-align: center; white-space: nowrap; }
+    .rail-track {
+      position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: var(--rail-card); gap: var(--rail-gap);
+      padding-block: 3px 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+      scrollbar-width: thin; scrollbar-color: #858f72 #e7e9dc;
+    }
+    .rail-track > * { min-width: 0; scroll-snap-align: start; }
+    .ingredient-rail { --rail-card: 18.6%; }
+    .product-stage { position: relative; aspect-ratio: 1.35; background: #ebe8de; overflow: hidden; }
+    .product-stage img { position: absolute; inset: 0; width: 100%; height: 100%; padding: clamp(13px, 2.5vw, 30px); object-fit: contain; }
+    .packaging-track figure:nth-child(2) .product-stage { background: #e5e7db; }
+    .packaging-track figure:nth-child(-n+2) .product-stage img { filter: drop-shadow(0 8px 11px #252b1929); }
+    .ingredient-track .product-stage { aspect-ratio: 1.13; background: #f0ede3; }
     .product-caption { margin-top: 9px; font: clamp(1.38rem, 2.55vw, 1.95rem)/1.04 var(--serif); }
     .product-caption span { display: block; margin-top: 5px; color: var(--muted); font: .89rem/1.45 var(--sans); }
     .secondary-caption { font-size: clamp(1.28rem, 2.2vw, 1.65rem); }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .product-stage img { transition: transform .22s ease; }
+      .rail-track figure:hover .product-stage img { transform: scale(1.055); }
+    }
+
+    .reviews { background: #e5e7d8; }
+    .review-rail { --rail-card: 30%; }
+    .review-rail .rail-toolbar { justify-content: flex-end; }
+    .review-card {
+      height: 100%; padding: clamp(18px, 3vw, 32px); background: var(--cream); border: 1px solid #c9cdb8;
+    }
+    .review-stars { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--olive); font-size: .85rem; letter-spacing: .13em; margin-bottom: 11px; }
+    .review-label { color: var(--muted); font-size: .75rem; letter-spacing: 0; }
+    .review-card h3 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+    .review-card blockquote { margin-top: 12px; color: var(--muted); }
 
     .ingredients { background: #f9f7ef; border-block: 1px solid var(--line); }
     .recipe-feature { display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; min-height: 350px; gap: 20px 42px; padding: clamp(25px, 5vw, 64px); background: #e5e7d8; }
@@ -124,17 +168,19 @@
     @media (max-width: 760px) {
       html { scroll-padding-top: 100px; }
       .wrap { width: calc(100% - 36px); }
-      .nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 22px; min-height: 0; padding-block: 9px 5px; }
+      .nav { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 13px; min-height: 0; padding-block: 9px 5px; }
       .wordmark { width: 100%; text-align: center; font-size: 2.25rem; }
-      .nav-group { gap: 22px; }
-      .nav-group a { padding-block: 6px; font-size: .69rem; }
+      .nav-group { gap: 13px; }
+      .nav-group > a, .nav-dropdown > summary { padding-block: 6px; font-size: .68rem; }
+      .nav-dropdown { position: static; }
+      .nav-menu { right: 0; min-width: 0; }
       .hero { background: var(--paper); }
       .hero-photo { position: static; aspect-ratio: 1.23; height: auto; object-position: 75% center; background: #353e23; }
       .hero-inner { display: block; min-height: 0; padding-block: 0; margin-top: -42px; }
       .hero-card { width: min(100%, 500px); margin-inline: auto; padding: 23px; box-shadow: 0 8px 24px #25301416; }
       h1 { font-size: clamp(2.75rem, 13vw, 4.75rem); }
       .intro { font-size: .95rem; margin-top: 13px; }
-      .order-button { margin-top: 17px; }
+      .hero-actions { margin-top: 17px; }
       .sourcing-inner, .pricing-inner, .recipe-feature, .process-inner { grid-template-columns: 1fr; }
       .recipe-feature { min-height: 0; gap: 22px; }
       .recipe-feature h2 { max-width: 100%; }
@@ -144,14 +190,14 @@
     }
 
     @media (max-width: 960px) {
-      .ingredient-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .rail { --rail-card: 43%; }
+      .ingredient-rail { --rail-card: 28%; }
+      .review-rail { --rail-card: 43%; }
     }
     @media (max-width: 540px) {
-      .carton-grid .product-stage { aspect-ratio: 1.04; }
-      .carton-grid .product-stage img { padding: 11px; }
-      .packing-items .product-stage { aspect-ratio: 1.22; }
-      .packing-items .product-stage img { padding: 9px; }
-      .ingredient-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rail { --rail-card: 74%; }
+      .ingredient-rail { --rail-card: 44%; }
+      .review-rail { --rail-card: 87%; }
     }
   </style>
 </head>
@@ -163,10 +209,23 @@
     <nav class="wrap nav" aria-label="Page sections">
       <a class="wordmark" href="#home">Origin Kitchen</a>
       <div class="nav-group">
-        <a href="#how-it-works">The box</a>
-        <a href="#ingredients">Our ingredients</a>
+        <details class="nav-dropdown" name="site-menu">
+          <summary>The box</summary>
+          <ul class="nav-menu">
+            <li><a href="#how-it-works">Explore the packaging</a></li>
+            <li><a href="#process">How delivery works</a></li>
+          </ul>
+        </details>
+        <details class="nav-dropdown" name="site-menu">
+          <summary>Our ingredients</summary>
+          <ul class="nav-menu">
+            <li><a href="#ingredients">Explore the ingredients</a></li>
+            <li><a href="#sourcing">Where they come from</a></li>
+          </ul>
+        </details>
       </div>
       <div class="nav-group">
+        <a href="#reviews">Reviews</a>
         <a href="#pricing">Pricing</a>
       </div>
     </nav>
@@ -186,7 +245,10 @@
           <p class="eyebrow">Local meal kits</p>
           <h1 id="hero-title">Dinner starts <em>close to home.</em></h1>
           <p class="intro">Fresh, never-frozen ingredients and three weeknight recipes for busy families.</p>
-          <button class="order-button" type="button">Order your first box</button>
+          <div class="hero-actions">
+            <button class="order-button" type="button">Order your first box</button>
+            <a class="hero-link" href="#how-it-works">See what’s inside</a>
+          </div>
         </div>
       </div>
     </section>
@@ -197,50 +259,58 @@
           <h2 id="box-title">Three dinners for two.</h2>
           <p>Open the box and you’ll find portioned ingredients and a recipe card for each dinner.</p>
         </header>
-        <div class="carton-grid">
-          <figure>
-            <div class="product-stage">
-              <img src="images/cutouts/weekly-carton-420.webp"
-                srcset="images/cutouts/weekly-carton-420.webp 420w, images/cutouts/weekly-carton-720.webp 720w"
-                sizes="(max-width: 540px) 44vw, (max-width: 1268px) 46vw, 560px"
-                alt="" width="420" height="242" loading="lazy" decoding="async" fetchpriority="low">
+        <div class="rail" data-rail>
+          <div class="rail-toolbar">
+            <h3>Packaging and recipe cards</h3>
+            <div class="rail-controls" hidden>
+              <button type="button" data-direction="-1" aria-controls="packaging-rail" aria-label="Previous packaging item">Previous</button>
+              <span class="rail-status"></span>
+              <button type="button" data-direction="1" aria-controls="packaging-rail" aria-label="Next packaging item">Next</button>
             </div>
-            <figcaption class="product-caption">The delivery carton
-              <span>The weekly box, packed in our local kitchen.</span></figcaption>
-          </figure>
-          <figure>
-            <div class="product-stage">
-              <img src="images/cutouts/insulated-box-420.webp"
-                srcset="images/cutouts/insulated-box-420.webp 420w, images/cutouts/insulated-box-720.webp 720w"
-                sizes="(max-width: 540px) 44vw, (max-width: 760px) 31vw, (max-width: 1268px) 25vw, 310px"
-                alt="" width="420" height="412" loading="lazy" decoding="async" fetchpriority="low">
-            </div>
-            <figcaption class="product-caption">Inside the insulated box
-              <span>A fitted liner covers the walls and lid.</span></figcaption>
-          </figure>
-        </div>
-        <div class="packing-items">
-          <figure>
-            <div class="product-stage">
-              <img src="images/cutouts/gel-pack.webp"
-                alt="" width="432" height="117" loading="lazy" decoding="async" fetchpriority="low">
-            </div>
-            <figcaption class="product-caption secondary-caption">Reusable gel pack</figcaption>
-          </figure>
-          <figure>
-            <div class="product-stage">
-              <img src="images/cutouts/meal-pouch.webp"
-                alt="" width="432" height="229" loading="lazy" decoding="async" fetchpriority="low">
-            </div>
-            <figcaption class="product-caption secondary-caption">Portioned meal pouch</figcaption>
-          </figure>
-          <figure>
-            <div class="product-stage">
-              <img src="images/cutouts/recipe-card.webp"
-                alt="" width="432" height="284" loading="lazy" decoding="async" fetchpriority="low">
-            </div>
-            <figcaption class="product-caption secondary-caption">Recipe card</figcaption>
-          </figure>
+          </div>
+          <div class="rail-track packaging-track" id="packaging-rail" tabindex="0" role="region" aria-label="Packaging and recipe cards">
+            <figure>
+              <div class="product-stage">
+                <img src="images/cutouts/weekly-carton-420.webp"
+                  srcset="images/cutouts/weekly-carton-420.webp 420w, images/cutouts/weekly-carton-720.webp 720w"
+                  sizes="(max-width: 540px) 69vw, (max-width: 960px) 41vw, 340px"
+                  alt="" width="420" height="242" loading="lazy" decoding="async" fetchpriority="low">
+              </div>
+              <figcaption class="product-caption">The delivery carton
+                <span>The weekly box, packed in our local kitchen.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="product-stage">
+                <img src="images/cutouts/insulated-box-420.webp"
+                  srcset="images/cutouts/insulated-box-420.webp 420w, images/cutouts/insulated-box-720.webp 720w"
+                  sizes="(max-width: 540px) 45vw, (max-width: 960px) 29vw, 250px"
+                  alt="" width="420" height="412" loading="lazy" decoding="async" fetchpriority="low">
+              </div>
+              <figcaption class="product-caption">Inside the insulated box
+                <span>A fitted liner covers the walls and lid.</span></figcaption>
+            </figure>
+            <figure>
+              <div class="product-stage">
+                <img src="images/cutouts/gel-pack.webp"
+                  alt="" width="432" height="117" loading="lazy" decoding="async" fetchpriority="low">
+              </div>
+              <figcaption class="product-caption secondary-caption">Reusable gel pack</figcaption>
+            </figure>
+            <figure>
+              <div class="product-stage">
+                <img src="images/cutouts/meal-pouch.webp"
+                  alt="" width="432" height="229" loading="lazy" decoding="async" fetchpriority="low">
+              </div>
+              <figcaption class="product-caption secondary-caption">Portioned meal pouch</figcaption>
+            </figure>
+            <figure>
+              <div class="product-stage">
+                <img src="images/cutouts/recipe-card.webp"
+                  alt="" width="432" height="284" loading="lazy" decoding="async" fetchpriority="low">
+              </div>
+              <figcaption class="product-caption secondary-caption">Recipe card</figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -259,49 +329,99 @@
             alt="Roasted chicken, tomatoes, potatoes and broccolini on a ceramic plate"
             width="411" height="420" loading="lazy" decoding="async" fetchpriority="low">
         </div>
-        <div class="ingredient-grid">
-          <figure>
-            <div class="product-stage">
-              <img src="images/cutouts/chicken-tray.webp"
-                alt="" width="343" height="432" loading="lazy" decoding="async" fetchpriority="low">
+        <div class="rail ingredient-rail" data-rail>
+          <div class="rail-toolbar">
+            <h3>The ingredients</h3>
+            <div class="rail-controls" hidden>
+              <button type="button" data-direction="-1" aria-controls="ingredient-rail" aria-label="Previous ingredient">Previous</button>
+              <span class="rail-status"></span>
+              <button type="button" data-direction="1" aria-controls="ingredient-rail" aria-label="Next ingredient">Next</button>
             </div>
-            <figcaption class="product-caption secondary-caption">Sealed chicken tray</figcaption>
-          </figure>
-          <figure>
-            <div class="product-stage">
-              <img src="images/cutouts/broccolini.webp"
-                alt="" width="313" height="432" loading="lazy" decoding="async" fetchpriority="low">
+          </div>
+          <div class="rail-track ingredient-track" id="ingredient-rail" tabindex="0" role="region" aria-label="The ingredients">
+            <figure>
+              <div class="product-stage">
+                <img src="images/cutouts/chicken-tray.webp"
+                  alt="" width="343" height="432" loading="lazy" decoding="async" fetchpriority="low">
+              </div>
+              <figcaption class="product-caption secondary-caption">Sealed chicken tray</figcaption>
+            </figure>
+            <figure>
+              <div class="product-stage">
+                <img src="images/cutouts/broccolini.webp"
+                  alt="" width="313" height="432" loading="lazy" decoding="async" fetchpriority="low">
+              </div>
+              <figcaption class="product-caption secondary-caption">Broccolini</figcaption>
+            </figure>
+            <figure>
+              <div class="product-stage">
+                <img src="images/cutouts/vine-tomatoes.webp"
+                  alt="" width="432" height="429" loading="lazy" decoding="async" fetchpriority="low">
+              </div>
+              <figcaption class="product-caption secondary-caption">Vine tomatoes</figcaption>
+            </figure>
+            <figure>
+              <div class="product-stage">
+                <img src="images/cutouts/potato-tray.webp"
+                  alt="" width="432" height="362" loading="lazy" decoding="async" fetchpriority="low">
+              </div>
+              <figcaption class="product-caption secondary-caption">Gold potatoes</figcaption>
+            </figure>
+            <figure>
+              <div class="product-stage">
+                <img src="images/cutouts/lemon.webp"
+                  alt="" width="337" height="432" loading="lazy" decoding="async" fetchpriority="low">
+              </div>
+              <figcaption class="product-caption secondary-caption">Lemon</figcaption>
+            </figure>
+            <figure>
+              <div class="product-stage">
+                <img src="images/cutouts/fresh-herbs.webp"
+                  alt="" width="432" height="394" loading="lazy" decoding="async" fetchpriority="low">
+              </div>
+              <figcaption class="product-caption secondary-caption">Fresh herbs</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <header class="box-intro">
+          <h2 id="reviews-title">Sample reviews.</h2>
+          <p>Fictional reviews for the Marketing Fair.</p>
+        </header>
+        <div class="rail review-rail" data-rail>
+          <div class="rail-toolbar">
+            <div class="rail-controls" hidden>
+              <button type="button" data-direction="-1" aria-controls="review-rail" aria-label="Previous sample review">Previous</button>
+              <span class="rail-status"></span>
+              <button type="button" data-direction="1" aria-controls="review-rail" aria-label="Next sample review">Next</button>
             </div>
-            <figcaption class="product-caption secondary-caption">Broccolini</figcaption>
-          </figure>
-          <figure>
-            <div class="product-stage">
-              <img src="images/cutouts/vine-tomatoes.webp"
-                alt="" width="432" height="429" loading="lazy" decoding="async" fetchpriority="low">
-            </div>
-            <figcaption class="product-caption secondary-caption">Vine tomatoes</figcaption>
-          </figure>
-          <figure>
-            <div class="product-stage">
-              <img src="images/cutouts/potato-tray.webp"
-                alt="" width="432" height="362" loading="lazy" decoding="async" fetchpriority="low">
-            </div>
-            <figcaption class="product-caption secondary-caption">Gold potatoes</figcaption>
-          </figure>
-          <figure>
-            <div class="product-stage">
-              <img src="images/cutouts/lemon.webp"
-                alt="" width="337" height="432" loading="lazy" decoding="async" fetchpriority="low">
-            </div>
-            <figcaption class="product-caption secondary-caption">Lemon</figcaption>
-          </figure>
-          <figure>
-            <div class="product-stage">
-              <img src="images/cutouts/fresh-herbs.webp"
-                alt="" width="432" height="394" loading="lazy" decoding="async" fetchpriority="low">
-            </div>
-            <figcaption class="product-caption secondary-caption">Fresh herbs</figcaption>
-          </figure>
+          </div>
+          <div class="rail-track review-track" id="review-rail" tabindex="0" role="region" aria-label="Fictional sample reviews">
+            <article class="review-card">
+              <p class="review-stars"><span aria-hidden="true">★★★★★</span><span class="review-label">Fictional sample</span></p>
+              <h3>Dinner after work</h3>
+              <blockquote>“On the nights I get home late, I’d be glad to have dinner picked out already.”</blockquote>
+            </article>
+            <article class="review-card">
+              <p class="review-stars"><span aria-hidden="true">★★★★★</span><span class="review-label">Fictional sample</span></p>
+              <h3>Easy to unpack</h3>
+              <blockquote>“I like that the chicken has its own sealed tray. I’d know what needs to go straight in the fridge.”</blockquote>
+            </article>
+            <article class="review-card">
+              <p class="review-stars"><span aria-hidden="true">★★★★★</span><span class="review-label">Fictional sample</span></p>
+              <h3>A card on the counter</h3>
+              <blockquote>“I’d rather glance at a recipe card while I cook than keep reaching for my phone.”</blockquote>
+            </article>
+            <article class="review-card">
+              <p class="review-stars"><span aria-hidden="true">★★★★★</span><span class="review-label">Fictional sample</span></p>
+              <h3>A week off when I need it</h3>
+              <blockquote>“When we’re out of town, I’d skip that week and get a box when we’re back.”</blockquote>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -365,5 +485,91 @@
       <p>Student project, not a real business.</p>
     </div>
   </footer>
+  <script>
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const nearbyGalleries = new IntersectionObserver((entries, observer) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const image of entry.target.querySelectorAll("img[loading='lazy']")) image.loading = "eager";
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: "180px 0px" });
+
+    for (const rail of document.querySelectorAll("[data-rail]")) {
+      const track = rail.querySelector(".rail-track");
+      const controls = rail.querySelector(".rail-controls");
+      const previous = rail.querySelector("[data-direction='-1']");
+      const next = rail.querySelector("[data-direction='1']");
+      const status = rail.querySelector(".rail-status");
+      const cards = Array.from(track.children);
+
+      function updateRail() {
+        const end = track.scrollWidth - track.clientWidth;
+        previous.disabled = track.scrollLeft <= 1;
+        next.disabled = track.scrollLeft >= end - 1;
+        controls.hidden = end <= 1;
+
+        const visible = cards.filter((card) => {
+          const left = card.offsetLeft - track.scrollLeft;
+          return left >= -2 && left + card.offsetWidth <= track.clientWidth + 2;
+        });
+        if (!visible.length) return;
+        const first = cards.indexOf(visible[0]) + 1;
+        const last = cards.indexOf(visible[visible.length - 1]) + 1;
+        status.textContent = (first === last ? first : first + "–" + last) + " of " + cards.length;
+      }
+
+      for (const button of [previous, next]) {
+        button.addEventListener("click", () => {
+          const step = cards[1].offsetLeft - cards[0].offsetLeft;
+          track.scrollBy({
+            left: step * Number(button.dataset.direction),
+            behavior: reducedMotion.matches ? "instant" : "smooth",
+          });
+          updateRail();
+        });
+      }
+
+      track.addEventListener("scroll", updateRail, { passive: true });
+      new ResizeObserver(updateRail).observe(track);
+      if (track.querySelector("img")) nearbyGalleries.observe(track);
+      updateRail();
+    }
+
+    const menus = document.querySelectorAll(".nav-dropdown");
+    for (const menu of menus) {
+      const summary = menu.querySelector("summary");
+      let openedByHover = false;
+      menu.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse" || menu.open) return;
+        openedByHover = true;
+        menu.open = true;
+      });
+      menu.addEventListener("pointerleave", (event) => {
+        if (event.pointerType === "mouse" && openedByHover && !menu.contains(document.activeElement)) menu.open = false;
+      });
+      menu.addEventListener("toggle", () => {
+        if (!menu.open) openedByHover = false;
+      });
+      summary.addEventListener("click", (event) => {
+        if (!event.detail || !openedByHover || !menu.open) return;
+        event.preventDefault();
+        openedByHover = false;
+      });
+      menu.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape" || !menu.open) return;
+        menu.open = false;
+        summary.focus();
+      });
+      menu.addEventListener("focusout", (event) => {
+        if (!menu.contains(event.relatedTarget) && !menu.matches(":hover")) menu.open = false;
+      });
+    }
+    document.addEventListener("click", (event) => {
+      for (const menu of menus) {
+        if (!menu.contains(event.target) || event.target.closest(".nav-menu a")) menu.open = false;
+      }
+    });
+  </script>
 </body>
 </html>

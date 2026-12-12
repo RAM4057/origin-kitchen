@@ -182,3 +182,94 @@ copyLink.addEventListener("click", async () => {
     selection.addRange(range);
   }
 });
+
+for (const menu of menus) {
+  const preview = menu.querySelector(".menu-preview");
+  const links = menu.querySelectorAll("[data-preview]");
+  function show(link) {
+    preview.src = link.dataset.preview;
+    preview.hidden = false;
+  }
+  menu.addEventListener("toggle", () => {
+    if (menu.open) show(links[0]);
+  });
+  for (const link of links) {
+    link.addEventListener("pointerenter", () => show(link));
+    link.addEventListener("focus", () => show(link));
+  }
+}
+
+const choices = document.querySelector(".story-choices");
+const tabs = Array.from(choices.querySelectorAll("button"));
+choices.setAttribute("role", "tablist");
+choices.setAttribute("aria-orientation", "vertical");
+function showChapter(selected) {
+  for (const tab of tabs) {
+    const active = tab === selected;
+    tab.setAttribute("aria-selected", String(active));
+    tab.tabIndex = active ? 0 : -1;
+    document.getElementById(tab.getAttribute("aria-controls")).hidden = !active;
+  }
+}
+tabs.forEach((tab, index) => {
+  tab.setAttribute("role", "tab");
+  const panel = document.getElementById(tab.getAttribute("aria-controls"));
+  panel.setAttribute("role", "tabpanel");
+  panel.setAttribute("aria-labelledby", tab.id);
+  panel.tabIndex = 0;
+  tab.addEventListener("pointerenter", event => {
+    if (event.pointerType === "mouse") showChapter(tab);
+  });
+  tab.addEventListener("click", () => showChapter(tab));
+  tab.addEventListener("focus", () => showChapter(tab));
+  tab.addEventListener("keydown", event => {
+    const moves = {ArrowDown: (index + 1) % tabs.length, ArrowUp: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1};
+    if (!(event.key in moves)) return;
+    event.preventDefault();
+    tabs[moves[event.key]].focus();
+  });
+});
+function chapterFor(hash) { return hash === "#sourcing" ? tabs[1] : tabs[0]; }
+showChapter(chapterFor(location.hash));
+choices.hidden = false;
+document.addEventListener("click", event => {
+  const hash = event.target.closest('a[href="#story"], a[href="#sourcing"]')?.hash;
+  if (hash) showChapter(chapterFor(hash));
+});
+window.addEventListener("hashchange", () => {
+  if (["#story", "#sourcing"].includes(location.hash)) showChapter(chapterFor(location.hash));
+});
+
+const signup = document.querySelector("#signup");
+if (["ram4057.github.io", "origin-kitchen.ryan4057.chatgpt.site"].includes(location.hostname)) {
+  signup.hidden = false;
+  document.querySelector("#signup-online").hidden = true;
+}
+signup.addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = signup.querySelector("button");
+  if (button.disabled) return;
+  button.disabled = true;
+  const status = signup.querySelector(".signup-status");
+  status.textContent = "Saving…";
+  try {
+    const response = await fetch(signup.action, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(Object.fromEntries(new FormData(signup))),
+      signal: AbortSignal.timeout(15000)
+    });
+    if (response.ok) {
+      signup.reset();
+      status.textContent = "Thanks for signing up for Kitchen notes.";
+    } else if (response.status === 429) {
+      status.textContent = "Please wait a minute and try again.";
+    } else {
+      throw new Error("Signup unavailable");
+    }
+  } catch {
+    status.textContent = "We couldn’t save your signup. Please try again.";
+  } finally {
+    button.disabled = false;
+  }
+});

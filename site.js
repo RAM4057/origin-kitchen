@@ -128,7 +128,7 @@ filmLink.addEventListener("click", (event) => {
     const vtt = document.querySelector("#local-captions").textContent.trim();
     track.src = URL.createObjectURL(new Blob([vtt + "\n"], { type: "text/vtt" }));
   } else {
-    track.src = "media/film-en.vtt";
+    track.src = "media/animated-en.vtt";
   }
   player.append(track);
   const oldError = frame.querySelector(".film-error");

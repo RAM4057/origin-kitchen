@@ -1,10 +1,11 @@
 // Enter survey percentages (0–100) here after the fair, then set published to true.
 const fairSurvey = {
-  published: false,
+  published: true,
+  responses: 2,
   results: [
     {label: "$90 or more", percent: 0},
-    {label: "Fresh in top two", percent: 0},
-    {label: "Most-chosen ad", percent: 0}
+    {label: "Fresh in top two", percent: 100},
+    {label: "Most-chosen ad", percent: 100}
   ]
 };
 
@@ -245,6 +246,7 @@ const resultLabels = fairSurvey.results.map(row => row.label);
 const resultValues = fairSurvey.results.map(row => row.percent);
 document.querySelector("#results-pending").hidden = fairSurvey.published;
 document.querySelector("#chart-values").textContent = fairSurvey.results.map(row => row.label + ": " + row.percent + "%").join(" · ");
+document.querySelector("#chart-source").textContent = "Source: Origin Kitchen Marketing Fair survey, " + fairSurvey.responses + " responses so far.";
 
 function drawSurveyChart() {
   new Chart(document.querySelector("#fair-chart"), {

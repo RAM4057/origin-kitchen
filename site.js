@@ -1,3 +1,13 @@
+// Enter survey percentages (0–100) here after the fair, then set published to true.
+const fairSurvey = {
+  published: false,
+  results: [
+    {label: "$90 or more", percent: 0},
+    {label: "Fresh in top two", percent: 0},
+    {label: "Most-chosen ad", percent: 0}
+  ]
+};
+
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const nearbyGalleries = new IntersectionObserver((entries, observer) => {
   for (const entry of entries) {
@@ -97,68 +107,24 @@ for (const details of [mobileMenu, credit]) {
   });
 }
 
-const filmLink = document.querySelector(".film-launch");
-filmLink.addEventListener("click", (event) => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  const frame = filmLink.parentElement;
-  const player = document.createElement("video");
-  player.controls = true;
-  player.playsInline = true;
-  player.preload = "none";
-  player.tabIndex = 0;
-  player.setAttribute("aria-label", "From our kitchen, the Origin Kitchen film");
-  player.poster = filmLink.querySelector("img").src;
-  const filmPath = matchMedia("(max-width: 740px)").matches ? filmLink.dataset.mobileSrc : filmLink.getAttribute("href");
-  const localFilm = new URL(filmPath, document.baseURI).href;
-  // GitHub Pages supports byte ranges, so the Codex player can seek as soon as playback starts.
-  if (location.hostname === "origin-kitchen.ryan4057.chatgpt.site") {
-    player.crossOrigin = "anonymous";
-    player.src = new URL(filmPath, "https://ram4057.github.io/origin-kitchen/").href;
-  } else {
-    player.src = localFilm;
-  }
-
-  const track = document.createElement("track");
-  track.kind = "captions";
-  track.label = "English";
-  track.srclang = "en";
-  if (location.protocol === "file:") {
-    // Local-file browsers restrict external caption tracks. Use the same VTT from this document.
-    const vtt = document.querySelector("#local-captions").textContent.trim();
-    track.src = URL.createObjectURL(new Blob([vtt + "\n"], { type: "text/vtt" }));
-  } else {
-    track.src = "media/animated-en.vtt";
-  }
-  player.append(track);
-  const oldError = frame.querySelector(".film-error");
-  if (oldError) oldError.remove();
-  filmLink.hidden = true;
-  frame.append(player);
-  player.focus({ preventScroll: true });
-  player.addEventListener("error", () => {
-    if (player.src !== localFilm) {
-      player.src = localFilm;
-      player.play().catch(() => {});
-      return;
-    }
-    player.remove();
-    filmLink.hidden = false;
-    const message = document.createElement("p");
-    message.className = "film-error";
-    message.setAttribute("role", "status");
-    message.append("Playback was interrupted. ");
-    const direct = document.createElement("a");
-    direct.href = player.src;
-    direct.textContent = "Open the film";
-    message.append(direct);
-    frame.append(message);
-    filmLink.focus({ preventScroll: true });
-  });
-  player.play().catch(() => {
-    // Browsers with playback restrictions leave the native Play control available.
-  });
+const player = document.querySelector("#kitchen-film");
+const playOverlay = document.querySelector(".film-play");
+if (location.protocol === "file:") {
+  const captions = document.querySelector("#local-captions").textContent.trim();
+  player.querySelector("track").src = URL.createObjectURL(new Blob([captions + "\n"], {type: "text/vtt"}));
+}
+if (location.hostname === "origin-kitchen.ryan4057.chatgpt.site") {
+  // Use the range-enabled public copy for immediate seeking.
+  const source = player.querySelector(matchMedia("(max-width: 740px)").matches ? "source[media]" : "source:not([media])");
+  player.crossOrigin = "anonymous";
+  player.src = new URL(source.getAttribute("src"), "https://ram4057.github.io/origin-kitchen/").href;
+  player.addEventListener("error", () => { player.src = source.src; }, {once: true});
+}
+playOverlay.hidden = false;
+playOverlay.addEventListener("click", () => {
+  player.play().catch(() => { playOverlay.hidden = true; });
 });
+player.addEventListener("play", () => { playOverlay.hidden = true; });
 
 const shareUrl = ["https:", "http:"].includes(location.protocol) && !["127.0.0.1", "localhost"].includes(location.hostname)
   ? new URL(location.pathname, location.origin).href
@@ -187,6 +153,7 @@ for (const menu of menus) {
   const preview = menu.querySelector(".menu-preview");
   const links = menu.querySelectorAll("[data-preview]");
   function show(link) {
+    preview.alt = link.dataset.previewAlt;
     preview.src = link.dataset.preview;
     preview.hidden = false;
   }
@@ -243,7 +210,7 @@ window.addEventListener("hashchange", () => {
 const signup = document.querySelector("#signup");
 if (["ram4057.github.io", "origin-kitchen.ryan4057.chatgpt.site"].includes(location.hostname)) {
   signup.hidden = false;
-  document.querySelector("#signup-online").hidden = true;
+
 }
 signup.addEventListener("submit", async event => {
   event.preventDefault();
@@ -273,3 +240,40 @@ signup.addEventListener("submit", async event => {
     button.disabled = false;
   }
 });
+
+const resultLabels = fairSurvey.results.map(row => row.label);
+const resultValues = fairSurvey.results.map(row => row.percent);
+document.querySelector("#results-pending").hidden = fairSurvey.published;
+document.querySelector("#chart-values").textContent = fairSurvey.results.map(row => row.label + ": " + row.percent + "%").join(" · ");
+
+function drawSurveyChart() {
+  new Chart(document.querySelector("#fair-chart"), {
+    type: "bar",
+    data: {
+      labels: resultLabels,
+      datasets: [{label: "Share of respondents (%)", data: resultValues, backgroundColor: "#1f3d43"}]
+    },
+    options: {
+      animation: false, responsive: true, maintainAspectRatio: false,
+      plugins: {legend: {display: false}, title: {display: true, text: "Share of responses by survey question"}},
+      scales: {
+        x: {title: {display: true, text: "Survey question"}, ticks: {autoSkip: false}},
+        y: {min: 0, max: 100, title: {display: true, text: "Respondents (%)"}}
+      }
+    }
+  });
+}
+function loadChartScript(src, onError) {
+  const script = document.createElement("script");
+  script.src = src;
+  script.onload = drawSurveyChart;
+  script.onerror = onError;
+  document.head.append(script);
+}
+function loadLocalChart() {
+  loadChartScript("vendor/chart.umd.min.js", () => {
+    document.querySelector(".chart-frame").hidden = true;
+  });
+}
+if (location.protocol === "file:") loadLocalChart();
+else loadChartScript("https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.umd.min.js", loadLocalChart);
